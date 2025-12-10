@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SNW Image Compressor - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">SNW Image Compressor</div>
+            <p class="tagline">Fast, Simple, Beautiful Image Optimization</p>
+        </header>
+
+        <!-- <nav>
+            <a href="index.html" class="active">Home</a>
+        </nav> -->
+
+        <div class="main-grid">
+            <!-- Drop Zone -->
+            <div class="drop-zone" id="dropZone">
+                <svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <h3>Drop Images Here</h3>
+                <p>or click to select files</p>
+                <input type="file" id="fileInput" multiple accept="image/*">
+            </div>
+
+            <div class="settings-panel">
+                <h3>Quick Settings</h3>
+                
+                <div class="setting-group">
+                    <label>Format</label>
+                    <select id="formatSelect">
+                        <option value="jpeg">JPEG (Best for photos)</option>
+                        <option value="png">PNG (Lossless)</option>
+                        <option value="webp">WebP (Modern & small)</option>
+                    </select>
+                </div>
+
+                <div class="setting-group">
+                    <label>Quality</label>
+                    <div class="slider-container">
+                        <input type="range" min="0" max="100" value="80" class="quality-slider" id="qualitySlider">
+                        <div class="quality-value">Quality: <span id="qualityValue">80</span>%</div>
+                    </div>
+                </div>
+
+                <div class="stats-box">
+                    <div class="stat-row">
+                        <span class="stat-label">Files ready:</span>
+                        <span class="stat-value" id="fileCount">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Total size:</span>
+                        <span class="stat-value" id="totalSize">0 KB</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preview Section -->
+        <section class="preview-section" id="previewSection" style="display:none;">
+            <h3>Selected Images</h3>
+            <div class="preview-grid" id="previewGrid"></div>
+            
+            <div class="button-group">
+                <button class="btn-primary" id="compressBtn">Compress All</button>
+                <button class="btn-secondary" id="clearBtn">Clear</button>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container" id="progressContainer">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="resultsSection" style="display:none; margin-top: 50px;">
+            <h3 style="font-size: 20px; margin-bottom: 20px; color: #2d3748;">Compression Results</h3>
+            <div class="preview-grid" id="resultsGrid"></div>
+            <div class="button-group">
+                <button class="btn-primary" id="downloadAllBtn">Download All</button>
+                <button class="btn-secondary" id="newCompressionBtn">New Compression</button>
+            </div>
+        </section>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState">
+            <p>✨ Upload images to get started</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
